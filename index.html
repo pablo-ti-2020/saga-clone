@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Diagnóstico de Problemas Industriais</title>
+
+<style>
+
+/* ===== RESET ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== FUNDO ===== */
+body{
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:#333;
+}
+
+/* ===== HEADER ===== */
+header{
+    background:#001f2f;
+    padding:25px;
+    color:#fff;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+}
+
+header h1{
+    font-size:26px;
+    letter-spacing:1px;
+}
+
+header p{
+    font-size:14px;
+    margin-top:8px;
+    color:#cfd8dc;
+}
+
+/* ===== CONTAINER ===== */
+.container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:20px;
+}
+
+/* ===== FILTRO ===== */
+.filtro{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+select{
+    padding:10px 15px;
+    border-radius:5px;
+    border:none;
+    font-size:14px;
+    width:280px;
+}
+
+/* ===== GRID ===== */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:20px;
+}
+
+/* ===== CARD ===== */
+.card{
+    background:#ffffff;
+    border-radius:10px;
+    padding:20px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.2);
+    transition:0.3s;
+    border-left:8px solid #004d61;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.categoria{
+    font-size:12px;
+    font-weight:bold;
+    text-transform:uppercase;
+    margin-bottom:10px;
+    color:#004d61;
+}
+
+.card h3{
+    font-size:17px;
+    margin-bottom:10px;
+    color:#002b45;
+}
+
+.card p{
+    font-size:14px;
+    line-height:1.6;
+    text-align:justify;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    margin-top:40px;
+    background:#001f2f;
+    color:#cfd8dc;
+    text-align:center;
+    padding:15px;
+    font-size:13px;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<h1>Painel de Diagnóstico – Problemas Reais da Indústria</h1>
+<p>Sustentabilidade • Saúde Ocupacional • Segurança do Trabalho • Poluição Industrial</p>
+</header>
+
+<div class="container">
+
+<div class="filtro">
+<select onchange="filtrar(this.value)">
+<option value="todos">Visualizar Todos os Problemas</option>
+<option value="seguranca">Segurança do Trabalho</option>
+<option value="saude">Saúde Ocupacional</option>
+<option value="sustentabilidade">Sustentabilidade</option>
+<option value="poluicao">Poluição Industrial</option>
+</select>
+</div>
+
+<div class="grid" id="lista"></div>
+
+</div>
+
+<footer>
+Painel Educacional para Análise Técnica de Problemas Industriais
+</footer>
+
+<script>
+
+const problemas = [
+
+{
+categoria:"seguranca",
+titulo:"Exposição Contínua a Ruído Elevado",
+descricao:"Em indústrias metalúrgicas e siderúrgicas, trabalhadores permanecem expostos a níveis de pressão sonora superiores aos limites de tolerância. A ausência de controle adequado pode resultar em perda auditiva induzida por ruído, redução da concentração e aumento da probabilidade de acidentes."
+},
+
+{
+categoria:"seguranca",
+titulo:"Falhas em Proteções de Máquinas (NR-12)",
+descricao:"Equipamentos industriais operando sem dispositivos de proteção física ou sistemas de parada de emergência eficientes, elevando o risco de amputações, esmagamentos e lesões graves."
+},
+
+{
+categoria:"seguranca",
+titulo:"Armazenamento Inadequado de Produtos Inflamáveis",
+descricao:"Estocagem incorreta de substâncias inflamáveis e combustíveis em áreas sem ventilação adequada ou sinalização apropriada, aumentando o risco de incêndios e explosões."
+},
+
+{
+categoria:"saude",
+titulo:"Exposição a Agentes Químicos Voláteis",
+descricao:"Manipulação frequente de solventes e vapores químicos sem exaustão local eficiente, favorecendo intoxicações, doenças respiratórias ocupacionais e impactos crônicos à saúde."
+},
+
+{
+categoria:"saude",
+titulo:"Estresse e Riscos Psicossociais",
+descricao:"Ambientes industriais com pressão excessiva por metas e jornadas prolongadas contribuem para estresse ocupacional, queda de produtividade e aumento da ocorrência de erros operacionais."
+},
+
+{
+categoria:"saude",
+titulo:"Contato com Agentes Biológicos",
+descricao:"Em indústrias alimentícias e de resíduos, trabalhadores podem ser expostos a microrganismos patogênicos, aumentando o risco de doenças infecciosas ocupacionais."
+},
+
+{
+categoria:"sustentabilidade",
+titulo:"Uso Ineficiente de Recursos Hídricos",
+descricao:"Processos produtivos que utilizam grandes volumes de água sem sistemas de reaproveitamento ou monitoramento, gerando desperdício e impacto ambiental significativo."
+},
+
+{
+categoria:"sustentabilidade",
+titulo:"Consumo Elevado de Energia Elétrica",
+descricao:"Equipamentos obsoletos ou mal dimensionados aumentam o consumo energético industrial, contribuindo para maiores custos operacionais e impacto ambiental."
+},
+
+{
+categoria:"poluicao",
+titulo:"Geração de Resíduos Industriais Perigosos",
+descricao:"Produção de resíduos químicos sólidos e líquidos sem tratamento adequado antes do descarte, causando contaminação do solo e da água."
+},
+
+{
+categoria:"poluicao",
+titulo:"Emissão de Poluentes Atmosféricos",
+descricao:"Processos industriais que liberam gases e partículas sem sistemas eficientes de filtragem, contribuindo para poluição do ar e riscos à saúde coletiva."
+},
+
+{
+categoria:"poluicao",
+titulo:"Descarte Irregular de Efluentes Industriais",
+descricao:"Lançamento de efluentes líquidos contaminados em corpos d’água sem tratamento adequado, provocando impactos ambientais e danos à biodiversidade."
+}
+
+];
+
+function carregar(lista){
+    const container = document.getElementById("lista");
+    container.innerHTML = "";
+
+    lista.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        card.innerHTML = `
+            <div class="categoria">${p.categoria}</div>
+            <h3>${p.titulo}</h3>
+            <p>${p.descricao}</p>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+function filtrar(tipo){
+    if(tipo === "todos"){
+        carregar(problemas);
+    } else {
+        const filtrados = problemas.filter(p => p.categoria === tipo);
+        carregar(filtrados);
+    }
+}
+
+carregar(problemas);
+
+</script>
+
+</body>
+</html>
