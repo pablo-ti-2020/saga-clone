@@ -2,246 +2,408 @@
 <html lang="pt-br">
 <head>
 <meta charset="UTF-8">
-<title>Diagnóstico de Problemas Industriais</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAGA SENAI – Demandas Oficiais da Indústria</title>
 
 <style>
 
-/* ===== RESET ===== */
+/* =========================
+   RESET GLOBAL
+========================= */
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
 }
 
-/* ===== FUNDO ===== */
 body{
     background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
-    color:#333;
+    color:#1a1a1a;
 }
 
-/* ===== HEADER ===== */
+/* =========================
+   HEADER
+========================= */
 header{
     background:#001f2f;
-    padding:25px;
+    padding:35px;
     color:#fff;
     text-align:center;
-    box-shadow:0 4px 10px rgba(0,0,0,0.4);
+    box-shadow:0 6px 25px rgba(0,0,0,0.6);
 }
 
 header h1{
-    font-size:26px;
+    font-size:30px;
     letter-spacing:1px;
 }
 
 header p{
-    font-size:14px;
-    margin-top:8px;
+    margin-top:12px;
     color:#cfd8dc;
+    font-size:15px;
 }
 
-/* ===== CONTAINER ===== */
+/* =========================
+   CONTAINER
+========================= */
 .container{
-    max-width:1200px;
+    max-width:1600px;
     margin:40px auto;
     padding:20px;
 }
 
-/* ===== FILTRO ===== */
-.filtro{
-    text-align:center;
-    margin-bottom:30px;
+/* =========================
+   FILTROS
+========================= */
+.filtros{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    justify-content:center;
+    margin-bottom:35px;
 }
 
-select{
-    padding:10px 15px;
-    border-radius:5px;
+.filtros input,
+.filtros select{
+    padding:12px;
+    border-radius:8px;
     border:none;
     font-size:14px;
-    width:280px;
+    width:260px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
 }
 
-/* ===== GRID ===== */
+.filtros input:focus,
+.filtros select:focus{
+    outline:none;
+    box-shadow:0 0 0 2px #0077b6;
+}
+
+/* =========================
+   CONTADOR
+========================= */
+#contador{
+    text-align:center;
+    color:#fff;
+    margin-bottom:20px;
+    font-weight:bold;
+    font-size:16px;
+}
+
+/* =========================
+   GRID
+========================= */
 .grid{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-    gap:20px;
+    grid-template-columns:repeat(auto-fit,minmax(450px,1fr));
+    gap:30px;
 }
 
-/* ===== CARD ===== */
+/* =========================
+   CARD
+========================= */
 .card{
     background:#ffffff;
-    border-radius:10px;
-    padding:20px;
-    box-shadow:0 6px 18px rgba(0,0,0,0.2);
-    transition:0.3s;
-    border-left:8px solid #004d61;
+    border-radius:14px;
+    padding:28px;
+    box-shadow:0 12px 35px rgba(0,0,0,0.35);
+    border-left:10px solid #0077b6;
+    transition:0.35s;
 }
 
 .card:hover{
-    transform:translateY(-5px);
-    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    transform:translateY(-6px);
+    box-shadow:0 18px 45px rgba(0,0,0,0.5);
 }
 
-.categoria{
-    font-size:12px;
-    font-weight:bold;
-    text-transform:uppercase;
-    margin-bottom:10px;
-    color:#004d61;
+.card h2{
+    font-size:19px;
+    color:#023e8a;
+    margin-bottom:15px;
 }
 
-.card h3{
-    font-size:17px;
-    margin-bottom:10px;
-    color:#002b45;
-}
-
-.card p{
-    font-size:14px;
+.meta{
+    font-size:13px;
+    margin-bottom:12px;
     line-height:1.6;
-    text-align:justify;
 }
 
-/* ===== FOOTER ===== */
+.meta span{
+    font-weight:bold;
+    color:#000;
+}
+
+.descricao{
+    font-size:14px;
+    line-height:1.7;
+    text-align:justify;
+    margin-top:10px;
+}
+
+/* =========================
+   FOOTER
+========================= */
 footer{
-    margin-top:40px;
+    margin-top:60px;
     background:#001f2f;
+    padding:25px;
     color:#cfd8dc;
     text-align:center;
-    padding:15px;
     font-size:13px;
 }
 
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>Painel de Diagnóstico – Problemas Reais da Indústria</h1>
-<p>Sustentabilidade • Saúde Ocupacional • Segurança do Trabalho • Poluição Industrial</p>
+<h1>SAGA SENAI de Inovação</h1>
+<p>Painel Oficial – Demandas Reais da Indústria | Área: Segurança do Trabalho</p>
 </header>
 
 <div class="container">
 
-<div class="filtro">
-<select onchange="filtrar(this.value)">
-<option value="todos">Visualizar Todos os Problemas</option>
-<option value="seguranca">Segurança do Trabalho</option>
-<option value="saude">Saúde Ocupacional</option>
-<option value="sustentabilidade">Sustentabilidade</option>
-<option value="poluicao">Poluição Industrial</option>
+<div class="filtros">
+<input type="text" id="busca" placeholder="Buscar por palavra-chave..." onkeyup="filtrar()">
+
+<select id="estado" onchange="filtrar()">
+<option value="">Todos os Estados</option>
+<option value="MG">MG</option>
+<option value="MT">MT</option>
+<option value="AL">AL</option>
+<option value="AC">AC</option>
+<option value="SP">SP</option>
+<option value="SC">SC</option>
+<option value="PR">PR</option>
+<option value="MA">MA</option>
 </select>
+
+<select id="empresa" onchange="filtrar()">
+<option value="">Todas as Empresas</option>
+</select>
+
 </div>
+
+<div id="contador"></div>
 
 <div class="grid" id="lista"></div>
 
 </div>
 
 <footer>
-Painel Educacional para Análise Técnica de Problemas Industriais
+Sistema Oficial de Visualização – Demandas da Indústria | Uso Educacional
 </footer>
 
 <script>
 
-const problemas = [
+/* =========================
+   BASE COMPLETA DE DADOS
+========================= */
+
+const demandas = [
 
 {
-categoria:"seguranca",
-titulo:"Exposição Contínua a Ruído Elevado",
-descricao:"Em indústrias metalúrgicas e siderúrgicas, trabalhadores permanecem expostos a níveis de pressão sonora superiores aos limites de tolerância. A ausência de controle adequado pode resultar em perda auditiva induzida por ruído, redução da concentração e aumento da probabilidade de acidentes."
+titulo:"Melhoria na Troca e Armazenamento de Cilindros de Oxicorte",
+empresa:"Gerdau Açominas",
+escola:"(MG) SENAI Ouro Branco Centro de Formação Profissional",
+estado:"MG",
+data:"18/12/2026",
+descricao:"O processo de troca, transporte e armazenamento dos cilindros de oxicorte apresenta falhas de segurança, ergonomia e organização, principalmente devido ao uso de carrinho inadequado, pesado e instável, além da ausência de padronização no depósito de gases."
 },
 
 {
-categoria:"seguranca",
-titulo:"Falhas em Proteções de Máquinas (NR-12)",
-descricao:"Equipamentos industriais operando sem dispositivos de proteção física ou sistemas de parada de emergência eficientes, elevando o risco de amputações, esmagamentos e lesões graves."
+titulo:"Adequação de Segurança e Conformidade com a NR-12 em Processos de Prensagem",
+empresa:"Alpha Truck Parts LTDA",
+escola:"(MG) SENAI Nova Lima CFP Afonso Greco",
+estado:"MG",
+data:"15/12/2026",
+descricao:"Operações de conformação de peças metálicas pesadas utilizando prensas hidráulicas apresentam lacunas de segurança envolvendo riscos físicos, confiabilidade lógica e gestão administrativa da NR-12."
 },
 
 {
-categoria:"seguranca",
-titulo:"Armazenamento Inadequado de Produtos Inflamáveis",
-descricao:"Estocagem incorreta de substâncias inflamáveis e combustíveis em áreas sem ventilação adequada ou sinalização apropriada, aumentando o risco de incêndios e explosões."
+titulo:"Melhoria da Proteção e Intertravamento na Área de Acabamento",
+empresa:"Gerdau Açominas",
+escola:"(MG) SENAI Ouro Branco Centro de Formação Profissional",
+estado:"MG",
+data:"09/12/2026",
+descricao:"O cilindro motriz apresenta barramento precário expondo operador a risco elevado de acidente, exigindo modernização do sistema de intertravamento e acionamento."
 },
 
 {
-categoria:"saude",
-titulo:"Exposição a Agentes Químicos Voláteis",
-descricao:"Manipulação frequente de solventes e vapores químicos sem exaustão local eficiente, favorecendo intoxicações, doenças respiratórias ocupacionais e impactos crônicos à saúde."
+titulo:"Otimização do Processo de Troca dos Cilindros no Setor de Gusa",
+empresa:"Gerdau Açominas",
+escola:"(MG) SENAI Ouro Branco Centro de Formação Profissional",
+estado:"MG",
+data:"09/12/2026",
+descricao:"A troca manual de cilindros exige esforço físico elevado e apresenta riscos ergonômicos e operacionais significativos."
 },
 
 {
-categoria:"saude",
-titulo:"Estresse e Riscos Psicossociais",
-descricao:"Ambientes industriais com pressão excessiva por metas e jornadas prolongadas contribuem para estresse ocupacional, queda de produtividade e aumento da ocorrência de erros operacionais."
+titulo:"ErgoFlex – Suporte Inteligente para Pés com Sensor de Presença",
+empresa:"ErgoFlex",
+escola:"(AL) Centro de Educação Profissional José Gomes Barbosa",
+estado:"AL",
+data:"17/05/2026",
+descricao:"Apoio ergonômico com sensor de presença para prevenção de DORT e melhoria da circulação durante longos períodos sentado."
 },
 
 {
-categoria:"saude",
-titulo:"Contato com Agentes Biológicos",
-descricao:"Em indústrias alimentícias e de resíduos, trabalhadores podem ser expostos a microrganismos patogênicos, aumentando o risco de doenças infecciosas ocupacionais."
+titulo:"Sistema de Prevenção de Incêndio",
+empresa:"Nova Prata Algodoeira",
+escola:"(MT) Escola Digital Senai Mato Grosso",
+estado:"MT",
+data:"04/11/2026",
+descricao:"Risco elevado de incêndio devido a queimadas sazonais e armazenamento de algodão altamente inflamável ao ar livre."
 },
 
 {
-categoria:"sustentabilidade",
-titulo:"Uso Ineficiente de Recursos Hídricos",
-descricao:"Processos produtivos que utilizam grandes volumes de água sem sistemas de reaproveitamento ou monitoramento, gerando desperdício e impacto ambiental significativo."
+titulo:"Projeto Integrador 2025/02 – Diagnóstico Ergonômico",
+empresa:"SENAI – Serviço Nacional de Aprendizagem Industrial",
+escola:"(SP) Escola SENAI Roberto Simonsen",
+estado:"SP",
+data:"18/09/2026",
+descricao:"Postos de trabalho inadequados geram riscos à saúde do trabalhador e gargalos produtivos, exigindo diagnóstico técnico estruturado."
 },
 
 {
-categoria:"sustentabilidade",
-titulo:"Consumo Elevado de Energia Elétrica",
-descricao:"Equipamentos obsoletos ou mal dimensionados aumentam o consumo energético industrial, contribuindo para maiores custos operacionais e impacto ambiental."
+titulo:"Revitalize a APR – CSN Mineração",
+empresa:"CSN Mineração",
+escola:"(MG) SENAI Ouro Branco Centro de Formação Profissional",
+estado:"MG",
+data:"13/03/2026",
+descricao:"Sistema atual de APR baseado em formulários físicos apresenta burocracia excessiva e baixa rastreabilidade."
 },
 
 {
-categoria:"poluicao",
-titulo:"Geração de Resíduos Industriais Perigosos",
-descricao:"Produção de resíduos químicos sólidos e líquidos sem tratamento adequado antes do descarte, causando contaminação do solo e da água."
+titulo:"Comportamentos Inseguros – Wabtec Brasil",
+empresa:"WABTEC BRASIL FABRICACAO E MANUTENCAO DE EQUIPAMENTOS LTDA",
+escola:"(MG) SENAI Contagem CFP Euvaldo Lodi",
+estado:"MG",
+data:"14/04/2027",
+descricao:"Expansão produtiva resultou em perda de padronização da sinalização e aumento de comportamentos inseguros."
 },
 
 {
-categoria:"poluicao",
-titulo:"Emissão de Poluentes Atmosféricos",
-descricao:"Processos industriais que liberam gases e partículas sem sistemas eficientes de filtragem, contribuindo para poluição do ar e riscos à saúde coletiva."
+titulo:"NR1 – Gestão de Riscos Ocupacionais e Psicossociais",
+empresa:"SENAI ARAPONGAS PARANÁ",
+escola:"(PR) SENAI – Arapongas",
+estado:"PR",
+data:"12/05/2026",
+descricao:"Implantação obrigatória do Programa de Gerenciamento de Riscos incluindo riscos psicossociais conforme atualização da NR1."
 },
 
 {
-categoria:"poluicao",
-titulo:"Descarte Irregular de Efluentes Industriais",
-descricao:"Lançamento de efluentes líquidos contaminados em corpos d’água sem tratamento adequado, provocando impactos ambientais e danos à biodiversidade."
+titulo:"Antiesmagamento por Empilhadeira",
+empresa:"PROSERVE",
+escola:"(MA) Centro de Educação Profissional e Tecnológica de Caxias",
+estado:"MA",
+data:"15/04/2026",
+descricao:"Necessidade de sistema eletrônico para identificação de invasão de pessoas em áreas restritas durante operação de empilhadeiras."
+},
+
+{
+titulo:"Melhoria Ergonômica em Esteira de Reabilitação",
+empresa:"APAE Capinzal",
+escola:"(SC) SENAI/SC – Capinzal",
+estado:"SC",
+data:"06/12/2026",
+descricao:"Equipamento apresenta instabilidade estrutural e baixa adaptabilidade para diferentes faixas etárias e graus de comprometimento motor."
+},
+
+{
+titulo:"Melhoria do Conforto para Trabalho em Altura",
+empresa:"33.562.103 WISLEY GERALDO COSTA",
+escola:"(MG) SENAI Nova Serrana CFP Geny José Ferreira",
+estado:"MG",
+data:"18/07/2026",
+descricao:"Desenvolvimento de EPI adaptável a diferentes biotipos para aumentar segurança e conforto em trabalho em altura."
+},
+
+{
+titulo:"Segurança no Trabalho com Tecnologia",
+empresa:"Senai Paraná – Departamento Regional",
+escola:"(PR) Escola Digital Senai Paraná",
+estado:"PR",
+data:"01/07/2027",
+descricao:"Aplicação de tecnologia para prevenção de acidentes e fortalecimento da cultura de segurança."
+},
+
+{
+titulo:"Material Didático para Operador de Ponte Rolante",
+empresa:"SENAI – Aripuanã",
+escola:"(MT) SENAI Aripuanã",
+estado:"MT",
+data:"08/09/2026",
+descricao:"Desenvolvimento de recursos didáticos mais práticos e ilustrativos para capacitação de operadores."
 }
 
 ];
 
+/* =========================
+   POPULAR SELECT EMPRESAS
+========================= */
+
+const selectEmpresa = document.getElementById("empresa");
+const empresasUnicas = [...new Set(demandas.map(d=>d.empresa))];
+
+empresasUnicas.forEach(emp=>{
+    const option = document.createElement("option");
+    option.value = emp;
+    option.textContent = emp;
+    selectEmpresa.appendChild(option);
+});
+
+/* =========================
+   RENDERIZAÇÃO
+========================= */
+
 function carregar(lista){
     const container = document.getElementById("lista");
-    container.innerHTML = "";
+    container.innerHTML="";
+    document.getElementById("contador").innerText =
+        "Total de demandas encontradas: " + lista.length;
 
-    lista.forEach(p => {
-        const card = document.createElement("div");
-        card.className = "card";
-
-        card.innerHTML = `
-            <div class="categoria">${p.categoria}</div>
-            <h3>${p.titulo}</h3>
-            <p>${p.descricao}</p>
+    lista.forEach(d=>{
+        container.innerHTML += `
+        <div class="card">
+            <h2>${d.titulo}</h2>
+            <div class="meta">
+                <span>Empresa:</span> ${d.empresa}<br>
+                <span>Escola:</span> ${d.escola}<br>
+                <span>Estado:</span> ${d.estado}<br>
+                <span>Ativa até:</span> ${d.data}
+            </div>
+            <div class="descricao">${d.descricao}</div>
+        </div>
         `;
-
-        container.appendChild(card);
     });
 }
 
-function filtrar(tipo){
-    if(tipo === "todos"){
-        carregar(problemas);
-    } else {
-        const filtrados = problemas.filter(p => p.categoria === tipo);
-        carregar(filtrados);
-    }
+/* =========================
+   FILTRO DINÂMICO
+========================= */
+
+function filtrar(){
+    const termo = document.getElementById("busca").value.toLowerCase();
+    const estado = document.getElementById("estado").value;
+    const empresa = document.getElementById("empresa").value;
+
+    const filtradas = demandas.filter(d=>{
+        return (
+            (d.titulo.toLowerCase().includes(termo) ||
+             d.descricao.toLowerCase().includes(termo) ||
+             d.empresa.toLowerCase().includes(termo)) &&
+            (estado==="" || d.estado===estado) &&
+            (empresa==="" || d.empresa===empresa)
+        );
+    });
+
+    carregar(filtradas);
 }
 
-carregar(problemas);
+carregar(demandas);
 
 </script>
 
